@@ -1,19 +1,24 @@
 import json
-
+import datetime
 
 def menu():
     print("========menu========")
-    print("1.add Contact person")
-    print("2. show Contacts")
+    print("1.Add Contact person")
+    print("2. Show Contacts")
     print("3. Search a Contact person ")
     print("4. Delete a Contact person ")
     print("5. Editing a Contact person ")
+    print("6. Backup")
     print("0. Exit")
     print("====================")
 def add_person(name, phone_nun,email):
     try:
         with open("contacts.json","r") as contacts:
             jcontacts = json.load(contacts)
+        for cont in jcontacts:
+            if cont["name"] == name:
+                print("Contact already exists.")
+                return
         print(type(jcontacts))
         jcontacts.append({"name":name,"phone_num":phone_nun,"email":email})
         with open("contacts.json","w") as contacts1:
@@ -25,6 +30,7 @@ def show():
     try:
         with open("contacts.json","r") as contacts:
             jcontacts = json.load(contacts)
+        jcontacts.sort(key = (lambda x: x ["name"]))
         print()
         print("********contacts*********")
         for contact in jcontacts:
@@ -93,7 +99,38 @@ def edit(name):
         return
     except Exception as e:
         print(f"Error: {e}")
-if  __name__ == "__main__":
+def backup():
+    try:
+        with open("contacts.json","r") as contacts:
+            jcontacts = json.load(contacts)
+        date = str(datetime.date.today())
+        new_file = date + ".json"
+        with open(new_file,"w") as file:
+            json.dump(jcontacts,file,indent=2)
+    except Exception as e:
+        print(f"Error: {e}")
+def choices(choice):
+    if choice == 1:
+        name = input("enter the name: ")
+        num = input("enter the phone number: ")
+        email = input("enter the email")
+        add_person(name, num, email)
+    elif choice == 2:
+        show()
+    elif choice == 3:
+        name = input("enter the name")
+        search(name)
+    elif choice == 4:
+        name = input("enter the name")
+        delete(name)
+    elif choice == 5:
+        name = input("enter the name")
+        edit(name)
+    elif choice == 6:
+        backup()
+    else:
+        print("invalid number")
+if   __name__ == "__main__":
     while True:
         menu()
         try:
@@ -106,23 +143,8 @@ if  __name__ == "__main__":
             continue
         if choice == 0:
             break
-        elif choice == 1:
-            name = input("enter the name: ")
-            num = input("enter the phone number: ")
-            email = input("enter the email")
-            add_person(name,num,email)
-        elif choice == 2:
-            show()
-        elif choice == 3:
-            name = input("enter the name")
-            search(name)
-        elif choice == 4:
-            name = input("enter the name")
-            delete(name)
-        elif choice == 5:
-            name = input("enter the name")
-            edit(name)
         else:
-            print("invalid number")
+            choices(choice)
+
 
 
