@@ -1,17 +1,1 @@
-[
-  {
-    "name": "moshe",
-    "phone_num": "0547657590",
-    "email": ""
-  },
-  {
-    "name": "avi",
-    "phone_num": "0555569308",
-    "email": ""
-  },
-  {
-    "name": "aaa",
-    "phone_num": "1234",
-    "email": "123"
-  }
-]
+[{"name": "moshe", "phone_num": "0547657590", "email": ""}, {"name": "avi", "phone_num": "0527169658", "email": ""}, {"name": "or", "phone_num": "0527169658", "email": "am500148148@gmail.com"}, {"name": "yeuda", "phone_num": "0548519886", "email": ""}]

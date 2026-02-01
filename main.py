@@ -3,7 +3,7 @@ import datetime
 
 def menu():
     print("========menu========")
-    print("1.Add Contact person")
+    print("1. Add Contact person")
     print("2. Show Contacts")
     print("3. Search a Contact person ")
     print("4. Delete a Contact person ")
@@ -109,6 +109,17 @@ def backup():
             json.dump(jcontacts,file,indent=2)
     except Exception as e:
         print(f"Error: {e}")
+def format():
+    with open("contacts.json","r") as cont:
+        contacts = json.load(cont)
+    with open("format.csv","w") as file:
+        file.write("name,phone number,email \n")
+        for contact in contacts:
+            name = contact["name"]
+            num = contact["phone_num"]
+            email = contact["email"]
+            file.write(f"{name},{num},{email}\n")
+
 def choices(choice):
     if choice == 1:
         name = input("enter the name: ")
@@ -130,7 +141,8 @@ def choices(choice):
         backup()
     else:
         print("invalid number")
-if   __name__ == "__main__":
+format()
+if   not __name__ == "__main__":
     while True:
         menu()
         try:
