@@ -5,13 +5,17 @@ def menu():
     print("========menu========")
     print("1.add Contact person")
     print("2. show Contacts")
+    print("3. Search a Contact person ")
+    print("4. Delete a Contact person ")
+    print("5. Editing a Contact person ")
     print("0. Exit")
-def add_person(name, phone_nun):
+    print("====================")
+def add_person(name, phone_nun,email):
     try:
         with open("contacts.json","r") as contacts:
             jcontacts = json.load(contacts)
         print(type(jcontacts))
-        jcontacts.append({"name":name,"phone_num":phone_nun})
+        jcontacts.append({"name":name,"phone_num":phone_nun,"email":email})
         with open("contacts.json","w") as contacts1:
             json.dump(jcontacts , contacts1, indent=2)
     except Exception as e:
@@ -21,11 +25,104 @@ def show():
     try:
         with open("contacts.json","r") as contacts:
             jcontacts = json.load(contacts)
+        print()
+        print("********contacts*********")
         for contact in jcontacts:
             print(f"name: {contact["name"]}")
             print(f"phone number: {contact["phone_num"]}")
-
+            if contact["email"]:
+                print(f"email: {contact["email"]}")
+            else:
+                print(f"email: no email")
+            print("************************")
+    except Exception as e:
+        print(f"Error: {e}")
+def search(name):
+    try:
+        with open("contacts.json","r") as contacts:
+            jcontacts = json.load(contacts)
+        for contact in jcontacts:
+            if name == contact["name"]:
+                print("********contact*********")
+                print(f"name: {contact["name"]}")
+                print(f"phone number: {contact["phone_num"]}")
+                print(f"email: {contact["email"]}")
+                print("************************")
+                return
+        print("contact person not found")
+        return
 
     except Exception as e:
         print(f"Error: {e}")
+def delete(name):
+    try:
+        with open("contacts.json","r") as contacts:
+            jcontacts = json.load(contacts)
+        for i in range(len(jcontacts)):
+            if name == jcontacts[i]["name"]:
+                print("********deleted*********")
+                print(f"name: {jcontacts[i]["name"]}")
+                print(f"phone number: {jcontacts[i]["phone_num"]}")
+                print(f"email: {jcontacts[i]["email"]}")
+                print("************************")
+                jcontacts.pop(i)
+                with open("contacts.json","w") as contacts1:
+                    json.dump(jcontacts,contacts1)
+                return
+        print("contact person not found")
+        return
+    except Exception as e:
+        print(f"Error: {e}")
+def edit(name):
+    try:
+        with open("contacts.json","r") as contacts:
+            jcontacts = json.load(contacts)
+        for i in range(len(jcontacts)):
+            if name == jcontacts[i]["name"]:
+                new_num = input("enter the new number")
+                jcontacts[i]["phone_num"] = new_num
+                print("********edited*********")
+                print(f"name: {jcontacts[i]["name"]}")
+                print(f"phone number: {jcontacts[i]["phone_num"]}")
+                print(f"email: {jcontacts[i]["email"]}")
+                print("************************")
+                with open("contacts.json","w") as contacts1:
+                    json.dump(jcontacts,contacts1)
+                return
+        print("contact person not found")
+        return
+    except Exception as e:
+        print(f"Error: {e}")
+if  __name__ == "__main__":
+    while True:
+        menu()
+        try:
+            choice = int(input("enter: "))
+        except ValueError:
+            print("invalid choice please try agen")
+            continue
+        except Exception as e:
+            print(f"Error: {e} please try agen")
+            continue
+        if choice == 0:
+            break
+        elif choice == 1:
+            name = input("enter the name: ")
+            num = input("enter the phone number: ")
+            email = input("enter the email")
+            add_person(name,num,email)
+        elif choice == 2:
+            show()
+        elif choice == 3:
+            name = input("enter the name")
+            search(name)
+        elif choice == 4:
+            name = input("enter the name")
+            delete(name)
+        elif choice == 5:
+            name = input("enter the name")
+            edit(name)
+        else:
+            print("invalid number")
+
 
